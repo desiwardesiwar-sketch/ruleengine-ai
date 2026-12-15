@@ -106,3 +106,22 @@ function testActivity(){
 <div id="ruleHistory">
 No rules tested yet.
 </div>
+function testActivity(){
+output.textContent =
+
+const history = document.getElementById("ruleHistory");
+
+const entry = document.createElement("p");
+entry.textContent =
+  new Date().toLocaleString() +
+  " | " + activity +
+  " | " + (ruleDays && activityDays
+    ? (Number(activityDays[1]) <= Number(ruleDays[1]) ? "PASS" : "FAIL")
+    : "REVIEW");
+
+history.prepend(entry);
+
+const emptyMessage = history.querySelector("p");
+if(emptyMessage && emptyMessage.textContent === "No rules tested yet."){
+  emptyMessage.remove();
+}
