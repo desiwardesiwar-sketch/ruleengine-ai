@@ -175,3 +175,13 @@ function loadRuleHistory(){
 }
 
 loadRuleHistory();
+saved.forEach(item => {
+
+document.getElementById("totalTests").textContent = saved.length;
+
+document.getElementById("passedTests").textContent =
+  saved.filter(item => item.result === "PASS").length;
+
+document.getElementById("failedTests").textContent =
+  saved.filter(item => item.result === "FAIL").length;
+
