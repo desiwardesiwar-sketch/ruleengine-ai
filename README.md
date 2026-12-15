@@ -85,7 +85,8 @@ localStorage.setItem(
   JSON.stringify(savedHistory)
 );
 
-<div id="activityResult"></div>
+
+<button onclick="clearRuleHistory()">Clear History</button>
 
 function analyzeRule(){
 
