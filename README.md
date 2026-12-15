@@ -142,3 +142,29 @@ const emptyMessage = history.querySelector("p");
 if(emptyMessage && emptyMessage.textContent === "No rules tested yet."){
   emptyMessage.remove();
 }
+</script
+  
+function loadRuleHistory(){
+  const history = document.getElementById("ruleHistory");
+  const saved = JSON.parse(
+    localStorage.getItem("ruleEngineHistory") || "[]"
+  );
+
+  history.innerHTML = "";
+
+  if(saved.length === 0){
+    history.textContent = "No rules tested yet.";
+    return;
+  }
+
+  saved.forEach(item => {
+    const entry = document.createElement("p");
+    entry.textContent =
+      item.date + " | " +
+      item.activity + " | " +
+      item.result;
+    history.appendChild(entry);
+  });
+}
+
+loadRuleHistory();
