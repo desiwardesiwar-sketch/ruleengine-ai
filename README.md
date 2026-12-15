@@ -100,4 +100,9 @@ function testActivity(){
       "REVIEW REQUIRED\n\n" +
       "The engine could not compare a clear time limit. Manual review is required.";
   }
-}
+<div id="activityResult"></div>
+
+<h3>Rule History</h3>
+<div id="ruleHistory">
+No rules tested yet.
+</div>
