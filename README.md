@@ -56,4 +56,17 @@ function analyzeRule(){
     checks.map(c => c.status + " | " + c.name + "\n" + c.detail).join("\n\n") +
     "\n\nEngine version: 0.2\n" +
     "Note: These are preliminary text checks, not a legal or business compliance decision.";
-}
+    
+}<button onclick="analyzeRule()">Analyze Rule</button>
+<button onclick="analyzeRule()">Analyze Rule</button>
+
+<h3>Test Business Activity</h3>
+<p>Enter an activity to compare it with your business rule.</p>
+
+<textarea id="activity" placeholder="Example: Customer requested a refund after 20 days."></textarea>
+
+<br>
+<button onclick="testActivity()">Test Activity</button>
+
+<div id="activityResult"></div>
+
