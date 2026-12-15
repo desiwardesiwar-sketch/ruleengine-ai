@@ -121,7 +121,13 @@ function testActivity(){
 <div id="activityResult"></div>
 
 <h3>Rule History</h3>
-<div id="ruleHistory">
+
+<div class="panel">
+  <h3>Testing Dashboard</h3>
+  <p>Total Tests: <strong id="totalTests">0</strong></p>
+  <p>Passed: <strong id="passedTests">0</strong></p>
+  <p>Failed: <strong id="failedTests">0</strong></p>
+</div>
 No rules tested yet.
 </div>
 function testActivity(){
