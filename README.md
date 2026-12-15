@@ -70,3 +70,34 @@ function analyzeRule(){
 
 <div id="activityResult"></div>
 
+function analyzeRule(){
+
+function testActivity(){
+  const rule = document.getElementById("rule").value.trim();
+  const activity = document.getElementById("activity").value.trim();
+  const output = document.getElementById("activityResult");
+
+  if(!rule || !activity){
+    output.textContent = "Please enter both a business rule and an activity.";
+    return;
+  }
+
+  const ruleDays = rule.match(/(\d+)\s*days?/i);
+  const activityDays = activity.match(/(\d+)\s*days?/i);
+
+  if(ruleDays && activityDays){
+    const allowed = Number(activityDays[1]) <= Number(ruleDays[1]);
+
+    output.textContent =
+      "ACTIVITY TEST RESULT\n\n" +
+      "Business rule: " + rule + "\n" +
+      "Business activity: " + activity + "\n\n" +
+      "Result: " + (allowed ? "PASS — Within the time limit." : "FAIL — Outside the time limit.") +
+      "\n\nEngine version: 0.3\n" +
+      "Note: This is a preliminary time-limit check, not a complete compliance decision.";
+  } else {
+    output.textContent =
+      "REVIEW REQUIRED\n\n" +
+      "The engine could not compare a clear time limit. Manual review is required.";
+  }
+}
