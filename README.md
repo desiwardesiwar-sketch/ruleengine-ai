@@ -66,7 +66,24 @@ function analyzeRule(){
 <textarea id="activity" placeholder="Example: Customer requested a refund after 20 days."></textarea>
 
 <br>
-<button onclick="testActivity()">Test Activity</button>
+history.prepend(entry);
+
+const savedHistory = JSON.parse(
+  localStorage.getItem("ruleEngineHistory") || "[]"
+);
+
+savedHistory.unshift({
+  date: new Date().toLocaleString(),
+  activity: activity,
+  result: ruleDays && activityDays
+    ? (Number(activityDays[1]) <= Number(ruleDays[1]) ? "PASS" : "FAIL")
+    : "REVIEW"
+});
+
+localStorage.setItem(
+  "ruleEngineHistory",
+  JSON.stringify(savedHistory)
+);
 
 <div id="activityResult"></div>
 
