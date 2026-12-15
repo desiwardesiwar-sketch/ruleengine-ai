@@ -185,3 +185,12 @@ document.getElementById("passedTests").textContent =
 document.getElementById("failedTests").textContent =
   saved.filter(item => item.result === "FAIL").length;
 
+
+<label for="ruleCategory">Rule Category</label>
+<select id="ruleCategory">
+  <option value="Refund">Refund Rules</option>
+  <option value="Payment">Payment Rules</option>
+  <option value="Delivery">Delivery Rules</option>
+  <option value="Customer">Customer Rules</option>
+  <option value="Custom">Custom Rules</option>
+</select>
